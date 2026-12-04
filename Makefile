@@ -15,12 +15,12 @@ endif
 
 all: html lexyacc_parser javascript_parser idv_bundle itv_bundle ikv_bundle_and_runtime
 
-install: install_html
-
-install_html: html
-	@echo "---- Move  SyntaxBNF.html to UserDocs/TPTPLanguage"
-	mv SyntaxBNF.html $(TPTP_HOME)/public_html/UserDocs/TPTPLanguage/SyntaxBNF.html
-	@echo "---- Moved SyntaxBNF.html to UserDocs/TPTPLanguage"
+# install: install_html
+# 
+# install_html: html
+# 	@echo "---- Move  SyntaxBNF.html to UserDocs/TPTPLanguage"
+# 	mv SyntaxBNF.html $(TPTP_HOME)/public_html/UserDocs/TPTPLanguage/SyntaxBNF.html
+# 	@echo "---- Moved SyntaxBNF.html to UserDocs/TPTPLanguage"
 
 html: $(FULLBNF)
 	@echo "---- Make SyntaxBNF.html"

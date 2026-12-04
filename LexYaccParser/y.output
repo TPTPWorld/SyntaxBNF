@@ -320,7 +320,7 @@ Grammar
   211 tf1_quantified_type: type_quantifier LBRKT tff_variable_list RBRKT COLON tff_monotype
 
   212 tff_monotype: tff_atomic_type
-  213             | LPAREN tff_mapping_type RPAREN
+  213             | tff_mapping_type
   214             | tf1_quantified_type
 
   215 tff_unitary_type: tff_atomic_type
@@ -710,7 +710,7 @@ Terminals, with rules where they appear
     LESS_EQUALS_GREATER <ival> (279) 342
     LESS_LESS <ival> (280) 335
     LESS_TILDE_GREATER <ival> (281) 345
-    LPAREN <ival> (282) 11 13 14 15 16 17 58 76 83 95 103 104 105 110 154 170 173 178 179 191 199 205 210 213 216 220 221 235 242 255 282 296 301 303 312 318 323 388 390 393 406 424 425 426 427 428 429
+    LPAREN <ival> (282) 11 13 14 15 16 17 58 76 83 95 103 104 105 110 154 170 173 178 179 191 199 205 210 216 220 221 235 242 255 282 296 301 303 312 318 323 388 390 393 406 424 425 426 427 428 429
     MINUS <ival> (283) 24 25 26 27
     MINUS_MINUS_GREATER <ival> (284) 351
     PERIOD <ival> (285) 11 13 14 15 16 17 252 253 254 255 406
@@ -719,7 +719,7 @@ Terminals, with rules where they appear
     QUESTION_STAR <ival> (288) 334
     RBRACE <ival> (289) 234 235 241 242 254
     RBRKT <ival> (290) 60 85 89 101 102 156 181 185 200 201 211 228 252 260 283 313 314 383 396 397 410 430 431
-    RPAREN <ival> (291) 11 13 14 15 16 17 58 76 83 95 103 104 105 110 154 170 173 178 179 191 199 205 210 213 216 220 221 235 242 255 282 296 301 303 312 318 323 388 390 393 406 424 425 426 427 428 429
+    RPAREN <ival> (291) 11 13 14 15 16 17 58 76 83 95 103 104 105 110 154 170 173 178 179 191 199 205 210 216 220 221 235 242 255 282 296 301 303 312 318 323 388 390 393 406 424 425 426 427 428 429
     STAR <ival> (292) 121 122 226 227 411
     TILDE <ival> (293) 322 323 350
     TILDE_AMPERSAND <ival> (294) 347
@@ -14448,7 +14448,9 @@ State 786
 
     tf1_quantified_type  go to state 799
     tff_monotype         go to state 800
+    tff_unitary_type     go to state 503
     tff_atomic_type      go to state 801
+    tff_mapping_type     go to state 802
     txf_tuple_type       go to state 506
     type_quantifier      go to state 507
     type_constant        go to state 508
@@ -14481,7 +14483,7 @@ State 788
     tff_plain_atomic   go to state 725
     txf_let_defn       go to state 767
     txf_let_LHS        go to state 728
-    txf_let_defn_list  go to state 802
+    txf_let_defn_list  go to state 803
     txf_tuple          go to state 729
     constant           go to state 359
     functor            go to state 215
@@ -14499,7 +14501,7 @@ State 790
 
   179 txf_let: _DLR_let LPAREN txf_let_types COMMA txf_let_defns COMMA tff_term . RPAREN
 
-    RPAREN  shift, and go to state 803
+    RPAREN  shift, and go to state 804
 
 
 State 791
@@ -14568,7 +14570,7 @@ State 792
     thf_system_atomic       go to state 257
     thf_let                 go to state 258
     thf_let_defn            go to state 778
-    thf_let_defn_list       go to state 804
+    thf_let_defn_list       go to state 805
     thf_unitary_term        go to state 259
     thf_tuple               go to state 260
     thf_fof_function        go to state 261
@@ -14621,34 +14623,34 @@ State 795
 
    83 thf_let: _DLR_let LPAREN thf_let_types COMMA thf_let_defns COMMA thf_logic_formula . RPAREN
 
-    RPAREN  shift, and go to state 805
+    RPAREN  shift, and go to state 806
 
 
 State 796
 
   388 inference_record: _LIT_inference LPAREN inference_rule COMMA useful_info COMMA . parents RPAREN
 
-    LBRKT  shift, and go to state 806
+    LBRKT  shift, and go to state 807
 
-    parents  go to state 807
+    parents  go to state 808
 
 
 State 797
 
   390 internal_source: _LIT_introduced LPAREN intro_type COMMA useful_info COMMA . parents RPAREN
 
-    LBRKT  shift, and go to state 806
+    LBRKT  shift, and go to state 807
 
-    parents  go to state 808
+    parents  go to state 809
 
 
 State 798
 
-  213 tff_monotype: LPAREN . tff_mapping_type RPAREN
+  216 tff_unitary_type: LPAREN . tff_xprod_type RPAREN
   221 tff_atomic_type: LPAREN . tff_atomic_type RPAREN
 
     LBRKT            shift, and go to state 498
-    LPAREN           shift, and go to state 809
+    LPAREN           shift, and go to state 798
     _LIT_file        shift, and go to state 26
     _LIT_inference   shift, and go to state 27
     _LIT_introduced  shift, and go to state 28
@@ -14658,9 +14660,9 @@ State 798
     single_quoted    shift, and go to state 32
     upper_word       shift, and go to state 89
 
-    tff_unitary_type     go to state 503
+    tff_unitary_type     go to state 810
     tff_atomic_type      go to state 647
-    tff_mapping_type     go to state 810
+    tff_xprod_type       go to state 648
     txf_tuple_type       go to state 506
     type_constant        go to state 508
     type_functor         go to state 509
@@ -14687,39 +14689,48 @@ State 800
 State 801
 
   212 tff_monotype: tff_atomic_type .
+  215 tff_unitary_type: tff_atomic_type .
 
+    arrow     reduce using rule 215 (tff_unitary_type)
     $default  reduce using rule 212 (tff_monotype)
 
 
 State 802
+
+  213 tff_monotype: tff_mapping_type .
+
+    $default  reduce using rule 213 (tff_monotype)
+
+
+State 803
 
   190 txf_let_defn_list: txf_let_defn COMMA txf_let_defn_list .
 
     $default  reduce using rule 190 (txf_let_defn_list)
 
 
-State 803
+State 804
 
   179 txf_let: _DLR_let LPAREN txf_let_types COMMA txf_let_defns COMMA tff_term RPAREN .
 
     $default  reduce using rule 179 (txf_let)
 
 
-State 804
+State 805
 
    92 thf_let_defn_list: thf_let_defn COMMA thf_let_defn_list .
 
     $default  reduce using rule 92 (thf_let_defn_list)
 
 
-State 805
+State 806
 
    83 thf_let: _DLR_let LPAREN thf_let_types COMMA thf_let_defns COMMA thf_logic_formula RPAREN .
 
     $default  reduce using rule 83 (thf_let)
 
 
-State 806
+State 807
 
   396 parents: LBRKT . RBRKT
   397        | LBRKT . parent_list RBRKT
@@ -14746,53 +14757,25 @@ State 806
     atomic_word       go to state 34
 
 
-State 807
+State 808
 
   388 inference_record: _LIT_inference LPAREN inference_rule COMMA useful_info COMMA parents . RPAREN
 
     RPAREN  shift, and go to state 815
 
 
-State 808
+State 809
 
   390 internal_source: _LIT_introduced LPAREN intro_type COMMA useful_info COMMA parents . RPAREN
 
     RPAREN  shift, and go to state 816
 
 
-State 809
-
-  216 tff_unitary_type: LPAREN . tff_xprod_type RPAREN
-  221 tff_atomic_type: LPAREN . tff_atomic_type RPAREN
-
-    LBRKT            shift, and go to state 498
-    LPAREN           shift, and go to state 809
-    _LIT_file        shift, and go to state 26
-    _LIT_inference   shift, and go to state 27
-    _LIT_introduced  shift, and go to state 28
-    back_quoted      shift, and go to state 29
-    dollar_word      shift, and go to state 105
-    lower_word       shift, and go to state 31
-    single_quoted    shift, and go to state 32
-    upper_word       shift, and go to state 89
-
-    tff_unitary_type     go to state 817
-    tff_atomic_type      go to state 647
-    tff_xprod_type       go to state 648
-    txf_tuple_type       go to state 506
-    type_constant        go to state 508
-    type_functor         go to state 509
-    defined_type         go to state 510
-    variable             go to state 511
-    atomic_word          go to state 512
-    atomic_defined_word  go to state 513
-
-
 State 810
 
-  213 tff_monotype: LPAREN tff_mapping_type . RPAREN
+  226 tff_xprod_type: tff_unitary_type . STAR tff_atomic_type
 
-    RPAREN  shift, and go to state 818
+    STAR  shift, and go to state 711
 
 
 State 811
@@ -14806,19 +14789,19 @@ State 812
 
   400 parent_info: source . parent_details
 
-    COLON  shift, and go to state 819
+    COLON  shift, and go to state 817
 
     $default  reduce using rule 448 (nothing)
 
-    parent_details  go to state 820
-    nothing         go to state 821
+    parent_details  go to state 818
+    nothing         go to state 819
 
 
 State 813
 
   397 parents: LBRKT parent_list . RBRKT
 
-    RBRKT  shift, and go to state 822
+    RBRKT  shift, and go to state 820
 
 
 State 814
@@ -14826,7 +14809,7 @@ State 814
   398 parent_list: parent_info .
   399            | parent_info . COMMA parent_list
 
-    COMMA  shift, and go to state 823
+    COMMA  shift, and go to state 821
 
     $default  reduce using rule 398 (parent_list)
 
@@ -14846,20 +14829,6 @@ State 816
 
 
 State 817
-
-  226 tff_xprod_type: tff_unitary_type . STAR tff_atomic_type
-
-    STAR  shift, and go to state 711
-
-
-State 818
-
-  213 tff_monotype: LPAREN tff_mapping_type RPAREN .
-
-    $default  reduce using rule 213 (tff_monotype)
-
-
-State 819
 
   401 parent_details: COLON . general_term
 
@@ -14882,7 +14851,7 @@ State 819
     upper_word       shift, and go to state 89
 
     variable          go to state 90
-    general_term      go to state 824
+    general_term      go to state 822
     general_data      go to state 92
     general_function  go to state 93
     formula_data      go to state 94
@@ -14891,28 +14860,28 @@ State 819
     number            go to state 97
 
 
-State 820
+State 818
 
   400 parent_info: source parent_details .
 
     $default  reduce using rule 400 (parent_info)
 
 
-State 821
+State 819
 
   402 parent_details: nothing .
 
     $default  reduce using rule 402 (parent_details)
 
 
-State 822
+State 820
 
   397 parents: LBRKT parent_list RBRKT .
 
     $default  reduce using rule 397 (parents)
 
 
-State 823
+State 821
 
   399 parent_list: parent_info COMMA . parent_list
 
@@ -14931,20 +14900,20 @@ State 823
     internal_source   go to state 469
     external_source   go to state 470
     file_source       go to state 471
-    parent_list       go to state 825
+    parent_list       go to state 823
     parent_info       go to state 814
     name              go to state 472
     atomic_word       go to state 34
 
 
-State 824
+State 822
 
   401 parent_details: COLON general_term .
 
     $default  reduce using rule 401 (parent_details)
 
 
-State 825
+State 823
 
   399 parent_list: parent_info COMMA parent_list .
 

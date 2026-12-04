@@ -882,7 +882,7 @@ tf1_quantified_type : type_quantifier LBRKT tff_variable_list RBRKT COLON tff_mo
                     ;
 
 tff_monotype        : tff_atomic_type {$<pval>$ = P_BUILD("tff_monotype", $<pval>1,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);}
-                    | LPAREN tff_mapping_type RPAREN {$<pval>$ = P_BUILD("tff_monotype", P_TOKEN("LPAREN ", $<ival>1), $<pval>2, P_TOKEN("RPAREN ", $<ival>3),NULL,NULL,NULL,NULL,NULL,NULL,NULL);}
+                    | tff_mapping_type {$<pval>$ = P_BUILD("tff_monotype", $<pval>1,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);}
                     | tf1_quantified_type {$<pval>$ = P_BUILD("tff_monotype", $<pval>1,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);}
                     ;
 

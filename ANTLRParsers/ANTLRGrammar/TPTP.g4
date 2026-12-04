@@ -514,7 +514,7 @@ tf1_quantified_type
 
 tff_monotype
     : tff_atomic_type
-    | '(' tff_mapping_type ')'
+    | tff_mapping_type
     | tf1_quantified_type
     ;
 
