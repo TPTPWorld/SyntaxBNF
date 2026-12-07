@@ -2,7 +2,7 @@
 %--------------------------------------------------------------------------------------------------<BR>
 %&nbsp;v10.0.0.1&nbsp;-&nbsp;Removed&nbsp;redundant&nbsp;()s&nbsp;from&nbsp;&lt;real&gt;,&nbsp;&lt;unsigned_real&gt;,&nbsp;&lt;exp_integer&gt;,&nbsp;&lt;rational&gt;,<BR>
 %&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;integer&gt;,&nbsp;&lt;unsigned_integer&gt;,&nbsp;&lt;do_char&gt;,&nbsp;&lt;sq_char&gt;,&nbsp;&lt;alpha&gt;,&nbsp;&lt;alpha_numeric&gt;.<BR>
-%&nbsp;v10.0.0.2&nbsp;-&nbsp;Removed&nbsp;unnecessary&nbsp;(I&nbsp;think)&nbsp;()s&nbsp;from&nbsp;around&nbsp;&lt;tff_mapping_type&gt;&nbsp;in&nbsp;&lt;tff_monotype&gt;.<BR>
+%&nbsp;v10.0.0.2&nbsp;-&nbsp;Added&nbsp;()s&nbsp;to&nbsp;(&lt;thf_mapping_type&gt;)&nbsp;in&nbsp;&lt;thf_atomic_type&gt;.<BR>
 %--------------------------------------------------------------------------------------------------<BR>
 %----README&nbsp;...&nbsp;this&nbsp;header&nbsp;provides&nbsp;important&nbsp;meta-&nbsp;and&nbsp;usage&nbsp;information<BR>
 %----<BR>
@@ -156,7 +156,7 @@
 %----&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;(&lt;thf_binary_type&gt;)<BR>
 &lt;<A NAME="thf_unitary_type">thf_unitary_type</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#thf_unitary_formula">thf_unitary_formula</A>&gt;<BR>
 &lt;<A NAME="thf_unitary_type">thf_unitary_type</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#thf_atomic_type">thf_atomic_type</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#th1_quantified_type">th1_quantified_type</A>&gt;<BR>
-&lt;<A NAME="thf_atomic_type">thf_atomic_type</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#type_constant">type_constant</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_type">defined_type</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#variable">variable</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#thf_mapping_type">thf_mapping_type</A>&gt;&nbsp;|<BR>
+&lt;<A NAME="thf_atomic_type">thf_atomic_type</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#type_constant">type_constant</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_type">defined_type</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#variable">variable</A>&gt;&nbsp;|&nbsp;(&lt;<A HREF="#thf_mapping_type">thf_mapping_type</A>&gt;)&nbsp;|<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;<A HREF="#thf_atomic_type">thf_atomic_type</A>&gt;)<BR>
 &lt;<A NAME="th1_quantified_type">th1_quantified_type</A>&gt;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#type_quantifier">type_quantifier</A>&gt;&nbsp;[&lt;<A HREF="#thf_variable_list">thf_variable_list</A>&gt;]&nbsp;:&nbsp;&lt;<A HREF="#thf_unitary_type">thf_unitary_type</A>&gt;<BR>
 <BR>
@@ -257,7 +257,7 @@
 &lt;<A NAME="tff_top_level_type">tff_top_level_type</A>&gt;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_atomic_type">tff_atomic_type</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#tff_non_atomic_type">tff_non_atomic_type</A>&gt;<BR>
 &lt;<A NAME="tff_non_atomic_type">tff_non_atomic_type</A>&gt;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_mapping_type">tff_mapping_type</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#tf1_quantified_type">tf1_quantified_type</A>&gt;&nbsp;|&nbsp;(&lt;<A HREF="#tff_non_atomic_type">tff_non_atomic_type</A>&gt;)<BR>
 &lt;<A NAME="tf1_quantified_type">tf1_quantified_type</A>&gt;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#type_quantifier">type_quantifier</A>&gt;&nbsp;[&lt;<A HREF="#tff_variable_list">tff_variable_list</A>&gt;]&nbsp;:&nbsp;&lt;<A HREF="#tff_monotype">tff_monotype</A>&gt;<BR>
-&lt;<A NAME="tff_monotype">tff_monotype</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_atomic_type">tff_atomic_type</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#tff_mapping_type">tff_mapping_type</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#tf1_quantified_type">tf1_quantified_type</A>&gt;<BR>
+&lt;<A NAME="tff_monotype">tff_monotype</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_atomic_type">tff_atomic_type</A>&gt;&nbsp;|&nbsp;(&lt;<A HREF="#tff_mapping_type">tff_mapping_type</A>&gt;)&nbsp;|&nbsp;&lt;<A HREF="#tf1_quantified_type">tf1_quantified_type</A>&gt;<BR>
 &lt;<A NAME="tff_unitary_type">tff_unitary_type</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_atomic_type">tff_atomic_type</A>&gt;&nbsp;|&nbsp;(&lt;<A HREF="#tff_xprod_type">tff_xprod_type</A>&gt;)<BR>
 &lt;<A NAME="tff_atomic_type">tff_atomic_type</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#type_constant">type_constant</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_type">defined_type</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#variable">variable</A>&gt;&nbsp;|<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<A HREF="#type_functor">type_functor</A>&gt;(&lt;<A HREF="#tff_type_arguments">tff_type_arguments</A>&gt;)&nbsp;|&nbsp;(&lt;<A HREF="#tff_atomic_type">tff_atomic_type</A>&gt;)&nbsp;|<BR>
@@ -549,7 +549,7 @@
 &lt;<A NAME="inference_item">inference_item</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#inference_status">inference_status</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#assumptions_record">assumptions_record</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#new_symbol_record">new_symbol_record</A>&gt;&nbsp;|<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<A HREF="#refutation">refutation</A>&gt;<BR>
 &lt;<A NAME="inference_status">inference_status</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;status(&lt;<A HREF="#status_value">status_value</A>&gt;)&nbsp;|&nbsp;&lt;<A HREF="#inference_info">inference_info</A>&gt;<BR>
-%----These&nbsp;are&nbsp;the&nbsp;success&nbsp;status&nbsp;values&nbsp;from&nbsp;the&nbsp;<A HREF="http://tptp.org/cgi-bin/SeeTPTP?Category=Documents&File=SZSOntology">SZS&nbsp;ontology</A>.&nbsp;The&nbsp;most<BR>
+%----These&nbsp;are&nbsp;the&nbsp;success&nbsp;status&nbsp;values&nbsp;from&nbsp;the&nbsp;<A HREF="https://szs.tptp.org/">SZS&nbsp;ontology</A>.&nbsp;The&nbsp;most<BR>
 %----commonly&nbsp;used&nbsp;values&nbsp;are:<BR>
 %----&nbsp;&nbsp;thm&nbsp;-&nbsp;Every&nbsp;model&nbsp;of&nbsp;the&nbsp;parent&nbsp;formulae&nbsp;is&nbsp;a&nbsp;model&nbsp;of&nbsp;the&nbsp;inferred&nbsp;formula.&nbsp;Regular&nbsp;logical<BR>
 %----&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;consequences.<BR>

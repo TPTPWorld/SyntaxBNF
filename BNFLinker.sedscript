@@ -6,7 +6,7 @@ s/>/\&gt;/g
 /^[^%].*:[:=][:=-]/s@&lt;\([a-z0-9A-Z_]*\)@\&lt;<A_SPACE_HREF="#\1">\1</A>@g
 /^                   /s@&lt;\([a-z0-9A-Z_]*\)@\&lt;<A_SPACE_HREF="#\1">\1</A>@g
 s/&LT;/\&lt;/
-s@SZS ontology@<A_SPACE_HREF="http://tptp.org/cgi-bin/SeeTPTP\?Category=Documents\&File=SZSOntology">SZS ontology</A>@
+s@SZS ontology@<A_SPACE_HREF="https://szs.tptp.org/">SZS ontology</A>@
 s/ /\&nbsp;/g
 s/_SPACE_/ /g
 30,$s@%---------------@%----<A HREF="#TOPOFPAGE">Top of Page</A>@

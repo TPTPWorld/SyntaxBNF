@@ -1,7 +1,7 @@
 %--------------------------------------------------------------------------------------------------
 % v10.0.0.1 - Removed redundant ()s from <real>, <unsigned_real>, <exp_integer>, <rational>,
 %             <integer>, <unsigned_integer>, <do_char>, <sq_char>, <alpha>, <alpha_numeric>.
-% v10.0.0.2 - Removed unnecessary (I think) ()s from around <tff_mapping_type> in <tff_monotype>.
+% v10.0.0.2 - Added ()s to (<thf_mapping_type>) in <thf_atomic_type>.
 %--------------------------------------------------------------------------------------------------
 %----README ... this header provides important meta- and usage information
 %----
@@ -155,7 +155,7 @@
 %----      | (<thf_binary_type>)
 <thf_unitary_type>     ::= <thf_unitary_formula>
 <thf_unitary_type>     :== <thf_atomic_type> | <th1_quantified_type>
-<thf_atomic_type>      :== <type_constant> | <defined_type> | <variable> | <thf_mapping_type> |
+<thf_atomic_type>      :== <type_constant> | <defined_type> | <variable> | (<thf_mapping_type>) |
                            (<thf_atomic_type>)
 <th1_quantified_type>  :== <type_quantifier> [<thf_variable_list>] : <thf_unitary_type>
 
@@ -256,7 +256,7 @@
 <tff_top_level_type>   ::= <tff_atomic_type> | <tff_non_atomic_type>
 <tff_non_atomic_type>  ::= <tff_mapping_type> | <tf1_quantified_type> | (<tff_non_atomic_type>)
 <tf1_quantified_type>  ::= <type_quantifier> [<tff_variable_list>] : <tff_monotype>
-<tff_monotype>         ::= <tff_atomic_type> | <tff_mapping_type> | <tf1_quantified_type>
+<tff_monotype>         ::= <tff_atomic_type> | (<tff_mapping_type>) | <tf1_quantified_type>
 <tff_unitary_type>     ::= <tff_atomic_type> | (<tff_xprod_type>)
 <tff_atomic_type>      ::= <type_constant> | <defined_type> | <variable> |
                            <type_functor>(<tff_type_arguments>) | (<tff_atomic_type>) |

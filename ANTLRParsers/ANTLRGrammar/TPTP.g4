@@ -1,6 +1,6 @@
 grammar TPTP;
 
-// Generated from SyntaxBNF-v10.0.0.1 using BNFMetaParser.g4.
+// Generated from SyntaxBNF-v10.0.0.2 using BNFMetaParser.g4.
 // ::= rules become parser rules; :== restrictions become comments;
 // ::- rules become tokens; ::: rules become lexer fragments unless
 // referenced directly by a parser rule.
@@ -514,7 +514,7 @@ tf1_quantified_type
 
 tff_monotype
     : tff_atomic_type
-    | tff_mapping_type
+    | '(' tff_mapping_type ')'
     | tf1_quantified_type
     ;
 
@@ -1150,7 +1150,7 @@ lower_word_token
 // not added as alternative context-free productions.
 // line 55: <formula_role> :== axiom | hypothesis | definition | assumption | lemma | theorem | corollary | conjecture | negated_conjecture | plain | type | interpretation | logic | unknown
 // line 157: <thf_unitary_type> :== <thf_atomic_type> | <th1_quantified_type>
-// line 158: <thf_atomic_type> :== <type_constant> | <defined_type> | <variable> | <thf_mapping_type> | (<thf_atomic_type>)
+// line 158: <thf_atomic_type> :== <type_constant> | <defined_type> | <variable> | (<thf_mapping_type>) | (<thf_atomic_type>)
 // line 160: <th1_quantified_type> :== <type_quantifier> [<thf_variable_list>] : <thf_unitary_type>
 // line 218: <tff_plain_atomic> :== <proposition> | <predicate>(<tff_arguments>)
 // line 226: <tff_defined_plain> :== <defined_proposition> | <defined_predicate>(<tff_arguments>) | <nxf_atom> | <txf_conditional> | <txf_let>
