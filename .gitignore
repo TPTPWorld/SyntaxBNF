@@ -1,0 +1,8 @@
+*.class
+LexYaccParser/LYtmp
+LexYaccParser/BNFParser
+LexYaccParser/BNFParserDrill
+LexYaccParser/BNFParserTree
+LexYaccParser/.bnf-name
+LexYaccParser/lex.log
+BNFMetaGrammar/BNF2ANTLR/metagrammar-venv
