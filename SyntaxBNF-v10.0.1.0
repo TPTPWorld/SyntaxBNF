@@ -1,7 +1,5 @@
 %--------------------------------------------------------------------------------------------------
-% v10.0.0.1 - Removed redundant ()s from <real>, <unsigned_real>, <exp_integer>, <rational>,
-%             <integer>, <unsigned_integer>, <do_char>, <sq_char>, <alpha>, <alpha_numeric>.
-% v10.0.0.2 - Added ()s to (<thf_mapping_type>) in <thf_atomic_type>.
+% v10.0.0.0 - None yet
 %--------------------------------------------------------------------------------------------------
 %----README ... this header provides important meta- and usage information
 %----
