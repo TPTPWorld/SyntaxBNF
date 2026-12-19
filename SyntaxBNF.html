@@ -1,7 +1,7 @@
 <HTML><HEAD><TITLE>TPTP Syntax</TITLE><LINK REL="icon" HREF="https://tptp.org/Logos/TPTPBNF.png" type="image/png" /></HEAD><BODY><A NAME="TOPOFPAGE"></A><TT>
 %--------------------------------------------------------------------------------------------------<BR>
-%&nbsp;v10.0.1.0&nbsp;<BR>
-%&nbsp;FAKE&nbsp;CHANGE&nbsp;FOR&nbsp;TESTING<BR>
+%&nbsp;v10.0.1.1&nbsp;-&nbsp;Reordered&nbsp;&lt;defined_proposition&gt;&nbsp;and&nbsp;&lt;defined_predicate&gt;<BR>
+%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Added&nbsp;&lt;tff_defined_term&gt;&nbsp;and&nbsp;&lt;thf_defined_term&gt;&nbsp;semantic&nbsp;rules.<BR>
 %--------------------------------------------------------------------------------------------------<BR>
 %----README&nbsp;...&nbsp;this&nbsp;header&nbsp;provides&nbsp;important&nbsp;meta-&nbsp;and&nbsp;usage&nbsp;information<BR>
 %----<BR>
@@ -246,6 +246,7 @@
 &lt;<A NAME="nxf_atom">nxf_atom</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#nxf_long_connective">nxf_long_connective</A>&gt;&nbsp;@&nbsp;(&lt;<A HREF="#tff_arguments">tff_arguments</A>&gt;)<BR>
 <BR>
 &lt;<A NAME="tff_term">tff_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_logic_formula">tff_logic_formula</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#txf_tuple">txf_tuple</A>&gt;<BR>
+&lt;<A NAME="tff_defined_term">tff_defined_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#tff_logic_formula">tff_logic_formula</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#tff_plain_atomic">tff_plain_atomic</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#txf_tuple">txf_tuple</A>&gt;<BR>
 &lt;<A NAME="tff_unitary_term">tff_unitary_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_atomic_formula">tff_atomic_formula</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#txf_tuple">txf_tuple</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#variable">variable</A>&gt;&nbsp;|<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;<A HREF="#tff_logic_formula">tff_logic_formula</A>&gt;)<BR>
 &lt;<A NAME="txf_tuple">txf_tuple</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;[]&nbsp;|&nbsp;[&lt;<A HREF="#tff_arguments">tff_arguments</A>&gt;]<BR>
