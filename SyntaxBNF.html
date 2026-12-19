@@ -213,6 +213,8 @@
 &lt;<A NAME="tff_infix_unary">tff_infix_unary</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_unitary_term">tff_unitary_term</A>&gt;&nbsp;&lt;<A HREF="#infix_inequality">infix_inequality</A>&gt;&nbsp;&lt;<A HREF="#tff_unitary_term">tff_unitary_term</A>&gt;<BR>
 <BR>
 %FOR&nbsp;PLAIN&nbsp;TFF&nbsp;&lt;tff_atomic_formula&gt;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;fof_atomic_formula&gt;<BR>
+%----Atoms&nbsp;hand&nbsp;off&nbsp;the&nbsp;syntax&nbsp;to&nbsp;terms,&nbsp;because&nbsp;they&nbsp;look&nbsp;the&nbsp;same.&nbsp;Separating&nbsp;them&nbsp;causes&nbsp;a<BR>
+%----conflict.<BR>
 &lt;<A NAME="tff_atomic_formula">tff_atomic_formula</A>&gt;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_plain_atomic">tff_plain_atomic</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#tff_defined_atomic">tff_defined_atomic</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#tff_system_atomic">tff_system_atomic</A>&gt;<BR>
 &lt;<A NAME="tff_plain_atomic">tff_plain_atomic</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#constant">constant</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#functor">functor</A>&gt;(&lt;<A HREF="#tff_arguments">tff_arguments</A>&gt;)<BR>
 &lt;<A NAME="tff_plain_atomic">tff_plain_atomic</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#proposition">proposition</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#predicate">predicate</A>&gt;(&lt;<A HREF="#tff_arguments">tff_arguments</A>&gt;)<BR>
@@ -472,8 +474,9 @@
 &lt;<A NAME="proposition">proposition</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#predicate">predicate</A>&gt;<BR>
 &lt;<A NAME="predicate">predicate</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#atomic_word">atomic_word</A>&gt;<BR>
 &lt;<A NAME="defined_proposition">defined_proposition</A>&gt;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#defined_predicate">defined_predicate</A>&gt;<BR>
-&lt;<A NAME="defined_proposition">defined_proposition</A>&gt;&nbsp;&nbsp;:==&nbsp;$true&nbsp;|&nbsp;$false<BR>
 &lt;<A NAME="defined_predicate">defined_predicate</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#atomic_defined_word">atomic_defined_word</A>&gt;<BR>
+%----These&nbsp;are&nbsp;the&nbsp;currently&nbsp;allowed&nbsp;values<BR>
+&lt;<A NAME="defined_proposition">defined_proposition</A>&gt;&nbsp;&nbsp;:==&nbsp;$true&nbsp;|&nbsp;$false<BR>
 &lt;<A NAME="defined_predicate">defined_predicate</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;$distinct&nbsp;|<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$less&nbsp;|&nbsp;$lesseq&nbsp;|&nbsp;$greater&nbsp;|&nbsp;$greatereq&nbsp;|&nbsp;$is_int&nbsp;|&nbsp;$is_rat<BR>
 %----$distinct&nbsp;is&nbsp;part&nbsp;of&nbsp;the&nbsp;TXF&nbsp;and&nbsp;THF&nbsp;languages.&nbsp;$distinct&nbsp;is&nbsp;always&nbsp;written&nbsp;in&nbsp;functional&nbsp;<BR>
@@ -489,6 +492,7 @@
 &lt;<A NAME="functor">functor</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#atomic_word">atomic_word</A>&gt;<BR>
 &lt;<A NAME="defined_constant">defined_constant</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#defined_functor">defined_functor</A>&gt;<BR>
 &lt;<A NAME="defined_functor">defined_functor</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#atomic_defined_word">atomic_defined_word</A>&gt;<BR>
+%No&nbsp;defined&nbsp;constants&nbsp;(yet)&nbsp;&lt;defined_constant&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==<BR>
 &lt;<A NAME="defined_functor">defined_functor</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;$uminus&nbsp;|&nbsp;$sum&nbsp;|&nbsp;$difference&nbsp;|&nbsp;$product&nbsp;|<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$quotient&nbsp;|&nbsp;$quotient_e&nbsp;|&nbsp;$quotient_t&nbsp;|&nbsp;$quotient_f&nbsp;|<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$remainder_e&nbsp;|&nbsp;$remainder_t&nbsp;|&nbsp;$remainder_f&nbsp;|<BR>
