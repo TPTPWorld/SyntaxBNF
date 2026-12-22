@@ -1,5 +1,12 @@
 %--------------------------------------------------------------------------------------------------
-% v10.0.1.0 
+% v10.0.1.1 - Reordered <defined_proposition> and <defined_predicate>
+%           - Added <tff_defined_term> and <thf_defined_term> semantic rules.
+% v10.0.1.2 - Removed <tff_defined_term> and <thf_defined_term> semantic rules.
+%           - Added semantic rules for <tff_term> and <tff_unitary_term> that include
+%             <defined_functor>(<tff_arguments>)
+%           - Added semantic rule for <thf_defined_term> that includes <thf_fof_term>, which
+%             is <defined_predicate>(<thf_arguments>) | <system_predicate>(<thf_arguments>) |
+%             <predicate>(<thf_arguments>)
 %--------------------------------------------------------------------------------------------------
 %----README ... this header provides important meta- and usage information
 %----
@@ -109,7 +116,10 @@
 % <thf_conditional>
 %----<thf_conditional> is omitted from <thf_defined_atomic> because $ite is
 %----read simply as a <thf_apply_formula>
-<thf_defined_term>     ::= <defined_term> | <th1_defined_term>
+<thf_defined_term>     ::= <defined_term> | <th1_defined_term> 
+<thf_defined_term>     :== <defined_term> | <th1_defined_term> | <thf_fof_term>
+<thf_fof_term>         :== <defined_predicate>(<thf_arguments>) | 
+                           <system_predicate>(<thf_arguments>) | <predicate>(<thf_arguments>) 
 %----The ()s are really optional. I have reformated the TPTP to include them so, e.g.,
 %----! [X:foo] a = X is formatted as ! [X:foo] (a = X) to save the lives of parsers that would
 %----parse it as (! [X:foo] a) = X and throw an error.
@@ -211,6 +221,8 @@
 <tff_infix_unary>      ::= <tff_unitary_term> <infix_inequality> <tff_unitary_term>
 
 %FOR PLAIN TFF <tff_atomic_formula>   ::= <fof_atomic_formula>
+%----Atoms hand off the syntax to terms, because they look the same. Separating them causes a
+%----conflict.
 <tff_atomic_formula>   ::= <tff_plain_atomic> | <tff_defined_atomic> | <tff_system_atomic>
 <tff_plain_atomic>     ::= <constant> | <functor>(<tff_arguments>)
 <tff_plain_atomic>     :== <proposition> | <predicate>(<tff_arguments>)
@@ -242,8 +254,12 @@
 <nxf_atom>             ::= <nxf_long_connective> @ (<tff_arguments>)
 
 <tff_term>             ::= <tff_logic_formula> | <defined_term> | <txf_tuple>
+<tff_term>             :== <tff_logic_formula> | <defined_term> | <txf_tuple> | 
+                           <defined_functor>(<tff_arguments>)
 <tff_unitary_term>     ::= <tff_atomic_formula> | <defined_term> | <txf_tuple> | <variable> |
                            (<tff_logic_formula>)
+<tff_unitary_term>     :== <tff_atomic_formula> | <defined_term> | <txf_tuple> | <variable> |
+                           (<tff_logic_formula>) | <defined_functor>(<tff_arguments>)
 <txf_tuple>            ::= [] | [<tff_arguments>]
 
 <tff_arguments>        ::= <tff_term><comma_tff_term>*
@@ -470,8 +486,9 @@
 <proposition>          :== <predicate>
 <predicate>            :== <atomic_word>
 <defined_proposition>  :== <defined_predicate>
-<defined_proposition>  :== $true | $false
 <defined_predicate>    :== <atomic_defined_word>
+%----These are the currently allowed values
+<defined_proposition>  :== $true | $false
 <defined_predicate>    :== $distinct |
                            $less | $lesseq | $greater | $greatereq | $is_int | $is_rat
 %----$distinct is part of the TXF and THF languages. $distinct is always written in functional 
@@ -487,6 +504,7 @@
 <functor>              ::= <atomic_word>
 <defined_constant>     ::= <defined_functor>
 <defined_functor>      ::= <atomic_defined_word>
+%No defined constants (yet) <defined_constant>     :==
 <defined_functor>      :== $uminus | $sum | $difference | $product |
                            $quotient | $quotient_e | $quotient_t | $quotient_f |
                            $remainder_e | $remainder_t | $remainder_f |

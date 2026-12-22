@@ -1,6 +1,6 @@
 grammar TPTP;
 
-// Generated from SyntaxBNF-v10.0.1.0 using BNFMetaParser.g4.
+// Generated from SyntaxBNF-v10.0.1.1 using BNFMetaParser.g4.
 // ::= rules become parser rules; :== restrictions become comments;
 // ::- rules become tokens; ::: rules become lexer fragments unless
 // referenced directly by a parser rule.
@@ -1148,72 +1148,76 @@ lower_word_token
 // Semantic restrictions from SyntaxBNF.
 // They constrain the language semantically and are intentionally
 // not added as alternative context-free productions.
-// line 53: <formula_role> :== axiom | hypothesis | definition | assumption | lemma | theorem | corollary | conjecture | negated_conjecture | plain | type | interpretation | logic | unknown
-// line 155: <thf_unitary_type> :== <thf_atomic_type> | <th1_quantified_type>
-// line 156: <thf_atomic_type> :== <type_constant> | <defined_type> | <variable> | (<thf_mapping_type>) | (<thf_atomic_type>)
-// line 158: <th1_quantified_type> :== <type_quantifier> [<thf_variable_list>] : <thf_unitary_type>
-// line 216: <tff_plain_atomic> :== <proposition> | <predicate>(<tff_arguments>)
-// line 224: <tff_defined_plain> :== <defined_proposition> | <defined_predicate>(<tff_arguments>) | <nxf_atom> | <txf_conditional> | <txf_let>
-// line 232: <tff_system_atomic> :== <system_proposition> | <system_predicate>(<tff_arguments>)
-// line 234: <txf_conditional> :== $ite(<tff_logic_formula>,<tff_term>,<tff_term>)
-// line 292: <ntf_connective_name> :== $box | $dia | {$necessary} | {$possible} | {$obligatory} | {$permissible} | {$knows} | {$canKnow} | {$believes} | {$canBelieve}
-// line 302: <ntf_semantics_spec> :== <ntf_logic_name> <identical> [<ntf_logic_spec_list>]
-// line 303: <ntf_logic_name> :== $modal | $alethic_modal | $deontic_modal | $epistemic_modal | $doxastic_modal | $intuitionistic
-// line 305: <ntf_logic_spec_list> :== <ntf_logic_spec> | <ntf_logic_spec>,<ntf_logic_spec_list>
-// line 306: <ntf_logic_spec> :== <ntf_domains_spec> | <ntf_designation_spec> | <ntf_terms_spec> | <ntf_modalities_spec> | <ntf_time_spec>
-// line 308: <ntf_domains_spec> :== $domains <identical> <ntf_domains_value>
-// line 309: <ntf_domains_value> :== <ntf_domain_type> | [<ntf_domain_type_list>]
-// line 310: <ntf_domain_type> :== $constant | $varying | $cumulative | $decreasing | <tff_atomic_type> <identical> <ntf_domains_value>
-// line 312: <ntf_domain_type_list> :== <ntf_domain_type> | <ntf_domain_type>,<ntf_domain_type_list>
-// line 313: <ntf_designation_spec> :== $designation <identical> <ntf_designation_value>
-// line 314: <ntf_designation_value> :== <ntf_designation_type> | [<ntf_designation_type_list>]
-// line 315: <ntf_designation_type> :== $rigid | $flexible | <tff_atomic_type> <identical> <ntf_designation_value>
-// line 317: <ntf_designation_type_list> :== <ntf_designation_type> | <ntf_designation_type>,<ntf_designation_type_list>
-// line 319: <ntf_terms_spec> :== $terms <identical> <ntf_terms_value>
-// line 320: <ntf_terms_value> :== <ntf_terms_type> | [<ntf_terms_type_list>]
-// line 321: <ntf_terms_type> :== $local | $global | <tff_atomic_type> <identical> <ntf_terms_value>
-// line 322: <ntf_terms_type_list> :== <ntf_terms_type> | <ntf_terms_type>,<ntf_terms_type_list>
-// line 323: <ntf_modalities_spec> :== $modalities <identical> <ntf_modalities_value>
-// line 324: <ntf_modalities_value> :== <ntf_modalities_type> | [<ntf_modalities_type_list>]
-// line 325: <ntf_modalities_type> :== <ntf_modal_system> | <ntf_modal_axiom> | <tff_atomic_type> <identical> <ntf_modalities_value>
-// line 327: <ntf_modalities_type_list> :== <ntf_modalities_type> | <ntf_modalities_type>,<ntf_modalities_type_list>
-// line 329: <ntf_time_spec> :== $time <identical> <ntf_time_value>
-// line 330: <ntf_time_value> :== <ntf_time_type> | [<ntf_time_type_list>]
-// line 331: <ntf_time_type> :== $reflexivity | $irreflexivity | $transitivity | $asymmetry | $anti_symmetry | $linearity | $forward_linearity | $backward_linearity | $beginning | $end | $no_beginning | $no_end | $density | $forward_discreteness | $backward_discreteness | <tff_atomic_type> <identical> <ntf_time_value>
-// line 336: <ntf_time_type_list> :== <ntf_time_type> | <ntf_time_type>,<ntf_time_type_list>
-// line 338: <ntf_modal_system> :== $modal_system_K | $modal_system_KB | $modal_system_K4 | $modal_system_K5 | $modal_system_K45 | $modal_system_KB5 | $modal_system_D | $modal_system_DB | $modal_system_D4 | $modal_system_D5 | $modal_system_D45 | $modal_system_M | $modal_system_B | $modal_system_S4 | $modal_system_S5 | $modal_system_S5U
-// line 344: <ntf_modal_axiom> :== $modal_axiom_K | $modal_axiom_M | $modal_axiom_B | $modal_axiom_D | $modal_axiom_4 | $modal_axiom_5 | $modal_axiom_CD | $modal_axiom_BoxM | $modal_axiom_C4 | $modal_axiom_C
-// line 378: <fof_plain_atomic_formula> :== <proposition> | <predicate>(<fof_arguments>)
-// line 381: <fof_defined_plain_formula> :== <defined_proposition> | <defined_predicate>(<fof_arguments>)
-// line 452: <atomic_type> :== <type_constant> | <defined_type> | <system_type>
-// line 462: <defined_type> :== $oType | $o | $iType | $i | $tType | $real | $rat | $int
-// line 470: <proposition> :== <predicate>
-// line 471: <predicate> :== <atomic_word>
-// line 472: <defined_proposition> :== <defined_predicate>
-// line 473: <defined_proposition> :== $true | $false
-// line 474: <defined_predicate> :== <atomic_defined_word>
-// line 475: <defined_predicate> :== $distinct | $less | $lesseq | $greater | $greatereq | $is_int | $is_rat
-// line 481: <system_proposition> :== <system_predicate>
-// line 482: <system_predicate> :== <atomic_system_word>
-// line 490: <defined_functor> :== $uminus | $sum | $difference | $product | $quotient | $quotient_e | $quotient_t | $quotient_f | $remainder_e | $remainder_t | $remainder_f | $floor | $ceiling | $truncate | $round | $abs | $to_int | $to_rat | $to_real
-// line 517: <intro_type> :== definition | tautology | assumption | theory
-// line 534: <useful_info> :== [] | [<info_items>]
-// line 535: <info_items> :== <info_item><comma_info_item>*
-// line 536: <comma_info_item> :== ,<info_item>
-// line 537: <info_item> :== <formula_item> | <inference_item> | <general_function>
-// line 539: <formula_item> :== <description_item> | <iquote_item>
-// line 540: <description_item> :== description(<atomic_word>)
-// line 541: <iquote_item> :== iquote(<atomic_word>)
-// line 546: <inference_item> :== <inference_status> | <assumptions_record> | <new_symbol_record> | <refutation>
-// line 548: <inference_status> :== status(<status_value>) | <inference_info>
-// line 564: <inference_info> :== <inference_rule>(<atomic_word>,<general_list>)
-// line 567: <assumptions_record> :== assumptions([<name_list>])
-// line 570: <refutation> :== refutation(<file_source>)
-// line 572: <new_symbol_record> :== new_symbols(<atomic_word>,[<new_symbol_list>])
-// line 573: <new_symbol_list> :== <principal_symbol> | <principal_symbol>,<new_symbol_list>
-// line 575: <principal_symbol> :== <functor> | <variable>
-// line 591: <general_data> :== bind(<variable>,<formula_data>) | bind_type(<variable>,<bound_type>)
-// line 592: <bound_type> :== $thf(<thf_top_level_type>) | $tff(<tff_top_level_type>)
+// line 60: <formula_role> :== axiom | hypothesis | definition | assumption | lemma | theorem | corollary | conjecture | negated_conjecture | plain | type | interpretation | logic | unknown
+// line 120: <thf_defined_term> :== <defined_term> | <th1_defined_term> | <thf_fof_term>
+// line 121: <thf_fof_term> :== <defined_predicate>(<thf_arguments>) | <system_predicate>(<thf_arguments>) | <predicate>(<thf_arguments>)
+// line 165: <thf_unitary_type> :== <thf_atomic_type> | <th1_quantified_type>
+// line 166: <thf_atomic_type> :== <type_constant> | <defined_type> | <variable> | (<thf_mapping_type>) | (<thf_atomic_type>)
+// line 168: <th1_quantified_type> :== <type_quantifier> [<thf_variable_list>] : <thf_unitary_type>
+// line 228: <tff_plain_atomic> :== <proposition> | <predicate>(<tff_arguments>)
+// line 236: <tff_defined_plain> :== <defined_proposition> | <defined_predicate>(<tff_arguments>) | <nxf_atom> | <txf_conditional> | <txf_let>
+// line 244: <tff_system_atomic> :== <system_proposition> | <system_predicate>(<tff_arguments>)
+// line 246: <txf_conditional> :== $ite(<tff_logic_formula>,<tff_term>,<tff_term>)
+// line 257: <tff_term> :== <tff_logic_formula> | <defined_term> | <txf_tuple> | <defined_functor>(<tff_arguments>)
+// line 261: <tff_unitary_term> :== <tff_atomic_formula> | <defined_term> | <txf_tuple> | <variable> | (<tff_logic_formula>) | <defined_functor>(<tff_arguments>)
+// line 308: <ntf_connective_name> :== $box | $dia | {$necessary} | {$possible} | {$obligatory} | {$permissible} | {$knows} | {$canKnow} | {$believes} | {$canBelieve}
+// line 318: <ntf_semantics_spec> :== <ntf_logic_name> <identical> [<ntf_logic_spec_list>]
+// line 319: <ntf_logic_name> :== $modal | $alethic_modal | $deontic_modal | $epistemic_modal | $doxastic_modal | $intuitionistic
+// line 321: <ntf_logic_spec_list> :== <ntf_logic_spec> | <ntf_logic_spec>,<ntf_logic_spec_list>
+// line 322: <ntf_logic_spec> :== <ntf_domains_spec> | <ntf_designation_spec> | <ntf_terms_spec> | <ntf_modalities_spec> | <ntf_time_spec>
+// line 324: <ntf_domains_spec> :== $domains <identical> <ntf_domains_value>
+// line 325: <ntf_domains_value> :== <ntf_domain_type> | [<ntf_domain_type_list>]
+// line 326: <ntf_domain_type> :== $constant | $varying | $cumulative | $decreasing | <tff_atomic_type> <identical> <ntf_domains_value>
+// line 328: <ntf_domain_type_list> :== <ntf_domain_type> | <ntf_domain_type>,<ntf_domain_type_list>
+// line 329: <ntf_designation_spec> :== $designation <identical> <ntf_designation_value>
+// line 330: <ntf_designation_value> :== <ntf_designation_type> | [<ntf_designation_type_list>]
+// line 331: <ntf_designation_type> :== $rigid | $flexible | <tff_atomic_type> <identical> <ntf_designation_value>
+// line 333: <ntf_designation_type_list> :== <ntf_designation_type> | <ntf_designation_type>,<ntf_designation_type_list>
+// line 335: <ntf_terms_spec> :== $terms <identical> <ntf_terms_value>
+// line 336: <ntf_terms_value> :== <ntf_terms_type> | [<ntf_terms_type_list>]
+// line 337: <ntf_terms_type> :== $local | $global | <tff_atomic_type> <identical> <ntf_terms_value>
+// line 338: <ntf_terms_type_list> :== <ntf_terms_type> | <ntf_terms_type>,<ntf_terms_type_list>
+// line 339: <ntf_modalities_spec> :== $modalities <identical> <ntf_modalities_value>
+// line 340: <ntf_modalities_value> :== <ntf_modalities_type> | [<ntf_modalities_type_list>]
+// line 341: <ntf_modalities_type> :== <ntf_modal_system> | <ntf_modal_axiom> | <tff_atomic_type> <identical> <ntf_modalities_value>
+// line 343: <ntf_modalities_type_list> :== <ntf_modalities_type> | <ntf_modalities_type>,<ntf_modalities_type_list>
+// line 345: <ntf_time_spec> :== $time <identical> <ntf_time_value>
+// line 346: <ntf_time_value> :== <ntf_time_type> | [<ntf_time_type_list>]
+// line 347: <ntf_time_type> :== $reflexivity | $irreflexivity | $transitivity | $asymmetry | $anti_symmetry | $linearity | $forward_linearity | $backward_linearity | $beginning | $end | $no_beginning | $no_end | $density | $forward_discreteness | $backward_discreteness | <tff_atomic_type> <identical> <ntf_time_value>
+// line 352: <ntf_time_type_list> :== <ntf_time_type> | <ntf_time_type>,<ntf_time_type_list>
+// line 354: <ntf_modal_system> :== $modal_system_K | $modal_system_KB | $modal_system_K4 | $modal_system_K5 | $modal_system_K45 | $modal_system_KB5 | $modal_system_D | $modal_system_DB | $modal_system_D4 | $modal_system_D5 | $modal_system_D45 | $modal_system_M | $modal_system_B | $modal_system_S4 | $modal_system_S5 | $modal_system_S5U
+// line 360: <ntf_modal_axiom> :== $modal_axiom_K | $modal_axiom_M | $modal_axiom_B | $modal_axiom_D | $modal_axiom_4 | $modal_axiom_5 | $modal_axiom_CD | $modal_axiom_BoxM | $modal_axiom_C4 | $modal_axiom_C
+// line 394: <fof_plain_atomic_formula> :== <proposition> | <predicate>(<fof_arguments>)
+// line 397: <fof_defined_plain_formula> :== <defined_proposition> | <defined_predicate>(<fof_arguments>)
+// line 468: <atomic_type> :== <type_constant> | <defined_type> | <system_type>
+// line 478: <defined_type> :== $oType | $o | $iType | $i | $tType | $real | $rat | $int
+// line 486: <proposition> :== <predicate>
+// line 487: <predicate> :== <atomic_word>
+// line 488: <defined_proposition> :== <defined_predicate>
+// line 489: <defined_predicate> :== <atomic_defined_word>
+// line 491: <defined_proposition> :== $true | $false
+// line 492: <defined_predicate> :== $distinct | $less | $lesseq | $greater | $greatereq | $is_int | $is_rat
+// line 498: <system_proposition> :== <system_predicate>
+// line 499: <system_predicate> :== <atomic_system_word>
+// line 508: <defined_functor> :== $uminus | $sum | $difference | $product | $quotient | $quotient_e | $quotient_t | $quotient_f | $remainder_e | $remainder_t | $remainder_f | $floor | $ceiling | $truncate | $round | $abs | $to_int | $to_rat | $to_real
+// line 535: <intro_type> :== definition | tautology | assumption | theory
+// line 552: <useful_info> :== [] | [<info_items>]
+// line 553: <info_items> :== <info_item><comma_info_item>*
+// line 554: <comma_info_item> :== ,<info_item>
+// line 555: <info_item> :== <formula_item> | <inference_item> | <general_function>
+// line 557: <formula_item> :== <description_item> | <iquote_item>
+// line 558: <description_item> :== description(<atomic_word>)
+// line 559: <iquote_item> :== iquote(<atomic_word>)
+// line 564: <inference_item> :== <inference_status> | <assumptions_record> | <new_symbol_record> | <refutation>
+// line 566: <inference_status> :== status(<status_value>) | <inference_info>
+// line 582: <inference_info> :== <inference_rule>(<atomic_word>,<general_list>)
+// line 585: <assumptions_record> :== assumptions([<name_list>])
+// line 588: <refutation> :== refutation(<file_source>)
+// line 590: <new_symbol_record> :== new_symbols(<atomic_word>,[<new_symbol_list>])
+// line 591: <new_symbol_list> :== <principal_symbol> | <principal_symbol>,<new_symbol_list>
+// line 593: <principal_symbol> :== <functor> | <variable>
+// line 609: <general_data> :== bind(<variable>,<formula_data>) | bind_type(<variable>,<bound_type>)
+// line 610: <bound_type> :== $thf(<thf_top_level_type>) | $tff(<tff_top_level_type>)
 
 // Lexer rules derived from ::- and ::: definitions.
 Single_quoted

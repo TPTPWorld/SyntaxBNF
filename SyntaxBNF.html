@@ -2,6 +2,12 @@
 %--------------------------------------------------------------------------------------------------<BR>
 %&nbsp;v10.0.1.1&nbsp;-&nbsp;Reordered&nbsp;&lt;defined_proposition&gt;&nbsp;and&nbsp;&lt;defined_predicate&gt;<BR>
 %&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Added&nbsp;&lt;tff_defined_term&gt;&nbsp;and&nbsp;&lt;thf_defined_term&gt;&nbsp;semantic&nbsp;rules.<BR>
+%&nbsp;v10.0.1.2&nbsp;-&nbsp;Removed&nbsp;&lt;tff_defined_term&gt;&nbsp;and&nbsp;&lt;thf_defined_term&gt;&nbsp;semantic&nbsp;rules.<BR>
+%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Added&nbsp;semantic&nbsp;rules&nbsp;for&nbsp;&lt;tff_term&gt;&nbsp;and&nbsp;&lt;tff_unitary_term&gt;&nbsp;that&nbsp;include<BR>
+%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;defined_functor&gt;(&lt;tff_arguments&gt;)<BR>
+%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Added&nbsp;semantic&nbsp;rule&nbsp;for&nbsp;&lt;thf_defined_term&gt;&nbsp;that&nbsp;includes&nbsp;&lt;thf_fof_term&gt;,&nbsp;which<BR>
+%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is&nbsp;&lt;defined_predicate&gt;(&lt;thf_arguments&gt;)&nbsp;|&nbsp;&lt;system_predicate&gt;(&lt;thf_arguments&gt;)&nbsp;|<BR>
+%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;predicate&gt;(&lt;thf_arguments&gt;)<BR>
 %--------------------------------------------------------------------------------------------------<BR>
 %----README&nbsp;...&nbsp;this&nbsp;header&nbsp;provides&nbsp;important&nbsp;meta-&nbsp;and&nbsp;usage&nbsp;information<BR>
 %----<BR>
@@ -27,7 +33,7 @@
 %----Multiple&nbsp;languages&nbsp;are&nbsp;defined.&nbsp;Depending&nbsp;on&nbsp;your&nbsp;need,&nbsp;you&nbsp;can&nbsp;implement&nbsp;just&nbsp;the&nbsp;one(s)&nbsp;you<BR>
 %----need.&nbsp;The&nbsp;common&nbsp;rules&nbsp;for&nbsp;atoms,&nbsp;terms,&nbsp;etc,&nbsp;come&nbsp;after&nbsp;the&nbsp;definitions&nbsp;of&nbsp;the&nbsp;languages,&nbsp;and<BR>
 %----mostly&nbsp;all&nbsp;needed&nbsp;for&nbsp;all&nbsp;the&nbsp;languages.<BR>
-%--------------------------------------------------------------------------------------------------<BR>
+%----<A HREF="#TOPOFPAGE">Top of Page</A>-----------------------------------------------------------------------------------<BR>
 %----Files.&nbsp;Empty&nbsp;file&nbsp;is&nbsp;OK.<BR>
 &lt;<A NAME="TPTP_file">TPTP_file</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#TPTP_input">TPTP_input</A>&gt;*<BR>
 &lt;<A NAME="TPTP_input">TPTP_input</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#annotated_formula">annotated_formula</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#include">include</A>&gt;<BR>
@@ -111,7 +117,10 @@
 %&nbsp;&lt;thf_conditional&gt;<BR>
 %----&lt;thf_conditional&gt;&nbsp;is&nbsp;omitted&nbsp;from&nbsp;&lt;thf_defined_atomic&gt;&nbsp;because&nbsp;$ite&nbsp;is<BR>
 %----read&nbsp;simply&nbsp;as&nbsp;a&nbsp;&lt;thf_apply_formula&gt;<BR>
-&lt;<A NAME="thf_defined_term">thf_defined_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#th1_defined_term">th1_defined_term</A>&gt;<BR>
+&lt;<A NAME="thf_defined_term">thf_defined_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#th1_defined_term">th1_defined_term</A>&gt;&nbsp;<BR>
+&lt;<A NAME="thf_defined_term">thf_defined_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#th1_defined_term">th1_defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#thf_fof_term">thf_fof_term</A>&gt;<BR>
+&lt;<A NAME="thf_fof_term">thf_fof_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#defined_predicate">defined_predicate</A>&gt;(&lt;<A HREF="#thf_arguments">thf_arguments</A>&gt;)&nbsp;|&nbsp;<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<A HREF="#system_predicate">system_predicate</A>&gt;(&lt;<A HREF="#thf_arguments">thf_arguments</A>&gt;)&nbsp;|&nbsp;&lt;<A HREF="#predicate">predicate</A>&gt;(&lt;<A HREF="#thf_arguments">thf_arguments</A>&gt;)&nbsp;<BR>
 %----The&nbsp;()s&nbsp;are&nbsp;really&nbsp;optional.&nbsp;I&nbsp;have&nbsp;reformated&nbsp;the&nbsp;TPTP&nbsp;to&nbsp;include&nbsp;them&nbsp;so,&nbsp;e.g.,<BR>
 %----!&nbsp;[X:foo]&nbsp;a&nbsp;=&nbsp;X&nbsp;is&nbsp;formatted&nbsp;as&nbsp;!&nbsp;[X:foo]&nbsp;(a&nbsp;=&nbsp;X)&nbsp;to&nbsp;save&nbsp;the&nbsp;lives&nbsp;of&nbsp;parsers&nbsp;that&nbsp;would<BR>
 %----parse&nbsp;it&nbsp;as&nbsp;(!&nbsp;[X:foo]&nbsp;a)&nbsp;=&nbsp;X&nbsp;and&nbsp;throw&nbsp;an&nbsp;error.<BR>
@@ -246,9 +255,12 @@
 &lt;<A NAME="nxf_atom">nxf_atom</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#nxf_long_connective">nxf_long_connective</A>&gt;&nbsp;@&nbsp;(&lt;<A HREF="#tff_arguments">tff_arguments</A>&gt;)<BR>
 <BR>
 &lt;<A NAME="tff_term">tff_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_logic_formula">tff_logic_formula</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#txf_tuple">txf_tuple</A>&gt;<BR>
-&lt;<A NAME="tff_defined_term">tff_defined_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#tff_logic_formula">tff_logic_formula</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#tff_plain_atomic">tff_plain_atomic</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#txf_tuple">txf_tuple</A>&gt;<BR>
+&lt;<A NAME="tff_term">tff_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#tff_logic_formula">tff_logic_formula</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#txf_tuple">txf_tuple</A>&gt;&nbsp;|&nbsp;<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<A HREF="#defined_functor">defined_functor</A>&gt;(&lt;<A HREF="#tff_arguments">tff_arguments</A>&gt;)<BR>
 &lt;<A NAME="tff_unitary_term">tff_unitary_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_atomic_formula">tff_atomic_formula</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#txf_tuple">txf_tuple</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#variable">variable</A>&gt;&nbsp;|<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;<A HREF="#tff_logic_formula">tff_logic_formula</A>&gt;)<BR>
+&lt;<A NAME="tff_unitary_term">tff_unitary_term</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#tff_atomic_formula">tff_atomic_formula</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#defined_term">defined_term</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#txf_tuple">txf_tuple</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#variable">variable</A>&gt;&nbsp;|<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;<A HREF="#tff_logic_formula">tff_logic_formula</A>&gt;)&nbsp;|&nbsp;&lt;<A HREF="#defined_functor">defined_functor</A>&gt;(&lt;<A HREF="#tff_arguments">tff_arguments</A>&gt;)<BR>
 &lt;<A NAME="txf_tuple">txf_tuple</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;[]&nbsp;|&nbsp;[&lt;<A HREF="#tff_arguments">tff_arguments</A>&gt;]<BR>
 <BR>
 &lt;<A NAME="tff_arguments">tff_arguments</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::=&nbsp;&lt;<A HREF="#tff_term">tff_term</A>&gt;&lt;<A HREF="#comma_tff_term">comma_tff_term</A>&gt;*<BR>
