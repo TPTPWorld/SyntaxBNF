@@ -7,6 +7,7 @@
 %           - Added semantic rule for <thf_defined_term> that includes <thf_fof_term>, which
 %             is <defined_predicate>(<thf_arguments>) | <system_predicate>(<thf_arguments>) |
 %             <predicate>(<thf_arguments>)
+% v10.0.1.3 - Expanded <status_value> from https://github.com/TPTPWorld/SZSOntologies/
 %--------------------------------------------------------------------------------------------------
 %----README ... this header provides important meta- and usage information
 %----
@@ -564,15 +565,13 @@
 <inference_item>       :== <inference_status> | <assumptions_record> | <new_symbol_record> |
                            <refutation>
 <inference_status>     :== status(<status_value>) | <inference_info>
-%----These are the success status values from the SZS ontology. The most
-%----commonly used values are:
-%----  thm - Every model of the parent formulae is a model of the inferred formula. Regular logical
-%----        consequences.
-%----  cth - Every model of the parent formulae is a model of the negation of the inferred formula.
-%----        Used for negation of conjectures in FOF to CNF conversion.
-%----  esa - There exists a model of the parent formulae iff there exists a model of the inferred
-%----        formula. Used for Skolemization steps.
-%----For the full hierarchy see https://szs.tptp.org
+<status_value>         :== suc | ssu | unp | sap | tap | esa | eta | sat |
+                           fsa | thm | fth | sth | eqv | tac | wec | eth |
+                           tau | ftt | wtc | wth | mex | noc | cax | sca |
+                           tca | wca | cup | csp | ctp | ecs | eca | csa |
+                           fcs | cth | fct | sct | ceq | unc | wcc | ect |
+                           uns | fun | wuc | wct | cmx | scc | uca
+%----See https://github.com/TPTPWorld/SZSOntologies/
 
 %----<inference_info> is used to record standard information associated with an arbitrary inference
 %----rule. The <inference_rule> is the same as the <inference_rule> of the <inference_record>. The

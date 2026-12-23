@@ -22,7 +22,7 @@ void tptp_fatal(const char *message);
 #endif
 int verbose = P_VERBOSE;
 
-#define YYMAXDEPTH 32768
+#define YYMAXDEPTH 1000000
 
 //----Compile with -DP_SZS=1, 2, or 3 for output in the SZS style of SystemOnTPTP,
 //----as the BNFParser, BNFParserTree, and BNFParserDrill scripts used to make:

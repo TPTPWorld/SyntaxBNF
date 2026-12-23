@@ -8,6 +8,7 @@
 %&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Added&nbsp;semantic&nbsp;rule&nbsp;for&nbsp;&lt;thf_defined_term&gt;&nbsp;that&nbsp;includes&nbsp;&lt;thf_fof_term&gt;,&nbsp;which<BR>
 %&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is&nbsp;&lt;defined_predicate&gt;(&lt;thf_arguments&gt;)&nbsp;|&nbsp;&lt;system_predicate&gt;(&lt;thf_arguments&gt;)&nbsp;|<BR>
 %&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;predicate&gt;(&lt;thf_arguments&gt;)<BR>
+%&nbsp;v10.0.1.3&nbsp;-&nbsp;Expanded&nbsp;&lt;status_value&gt;&nbsp;from&nbsp;https://github.com/TPTPWorld/SZSOntologies/<BR>
 %--------------------------------------------------------------------------------------------------<BR>
 %----README&nbsp;...&nbsp;this&nbsp;header&nbsp;provides&nbsp;important&nbsp;meta-&nbsp;and&nbsp;usage&nbsp;information<BR>
 %----<BR>
@@ -565,15 +566,13 @@
 &lt;<A NAME="inference_item">inference_item</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;&lt;<A HREF="#inference_status">inference_status</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#assumptions_record">assumptions_record</A>&gt;&nbsp;|&nbsp;&lt;<A HREF="#new_symbol_record">new_symbol_record</A>&gt;&nbsp;|<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<A HREF="#refutation">refutation</A>&gt;<BR>
 &lt;<A NAME="inference_status">inference_status</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;status(&lt;<A HREF="#status_value">status_value</A>&gt;)&nbsp;|&nbsp;&lt;<A HREF="#inference_info">inference_info</A>&gt;<BR>
-%----These&nbsp;are&nbsp;the&nbsp;success&nbsp;status&nbsp;values&nbsp;from&nbsp;the&nbsp;<A HREF="https://szs.tptp.org/">SZS&nbsp;ontology</A>.&nbsp;The&nbsp;most<BR>
-%----commonly&nbsp;used&nbsp;values&nbsp;are:<BR>
-%----&nbsp;&nbsp;thm&nbsp;-&nbsp;Every&nbsp;model&nbsp;of&nbsp;the&nbsp;parent&nbsp;formulae&nbsp;is&nbsp;a&nbsp;model&nbsp;of&nbsp;the&nbsp;inferred&nbsp;formula.&nbsp;Regular&nbsp;logical<BR>
-%----&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;consequences.<BR>
-%----&nbsp;&nbsp;cth&nbsp;-&nbsp;Every&nbsp;model&nbsp;of&nbsp;the&nbsp;parent&nbsp;formulae&nbsp;is&nbsp;a&nbsp;model&nbsp;of&nbsp;the&nbsp;negation&nbsp;of&nbsp;the&nbsp;inferred&nbsp;formula.<BR>
-%----&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Used&nbsp;for&nbsp;negation&nbsp;of&nbsp;conjectures&nbsp;in&nbsp;FOF&nbsp;to&nbsp;CNF&nbsp;conversion.<BR>
-%----&nbsp;&nbsp;esa&nbsp;-&nbsp;There&nbsp;exists&nbsp;a&nbsp;model&nbsp;of&nbsp;the&nbsp;parent&nbsp;formulae&nbsp;iff&nbsp;there&nbsp;exists&nbsp;a&nbsp;model&nbsp;of&nbsp;the&nbsp;inferred<BR>
-%----&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;formula.&nbsp;Used&nbsp;for&nbsp;Skolemization&nbsp;steps.<BR>
-%----For&nbsp;the&nbsp;full&nbsp;hierarchy&nbsp;see&nbsp;https://szs.tptp.org<BR>
+&lt;<A NAME="status_value">status_value</A>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:==&nbsp;suc&nbsp;|&nbsp;ssu&nbsp;|&nbsp;unp&nbsp;|&nbsp;sap&nbsp;|&nbsp;tap&nbsp;|&nbsp;esa&nbsp;|&nbsp;eta&nbsp;|&nbsp;sat&nbsp;|<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fsa&nbsp;|&nbsp;thm&nbsp;|&nbsp;fth&nbsp;|&nbsp;sth&nbsp;|&nbsp;eqv&nbsp;|&nbsp;tac&nbsp;|&nbsp;wec&nbsp;|&nbsp;eth&nbsp;|<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tau&nbsp;|&nbsp;ftt&nbsp;|&nbsp;wtc&nbsp;|&nbsp;wth&nbsp;|&nbsp;mex&nbsp;|&nbsp;noc&nbsp;|&nbsp;cax&nbsp;|&nbsp;sca&nbsp;|<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tca&nbsp;|&nbsp;wca&nbsp;|&nbsp;cup&nbsp;|&nbsp;csp&nbsp;|&nbsp;ctp&nbsp;|&nbsp;ecs&nbsp;|&nbsp;eca&nbsp;|&nbsp;csa&nbsp;|<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fcs&nbsp;|&nbsp;cth&nbsp;|&nbsp;fct&nbsp;|&nbsp;sct&nbsp;|&nbsp;ceq&nbsp;|&nbsp;unc&nbsp;|&nbsp;wcc&nbsp;|&nbsp;ect&nbsp;|<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;uns&nbsp;|&nbsp;fun&nbsp;|&nbsp;wuc&nbsp;|&nbsp;wct&nbsp;|&nbsp;cmx&nbsp;|&nbsp;scc&nbsp;|&nbsp;uca<BR>
+%----See&nbsp;https://github.com/TPTPWorld/SZSOntologies/<BR>
 <BR>
 %----&lt;inference_info&gt;&nbsp;is&nbsp;used&nbsp;to&nbsp;record&nbsp;standard&nbsp;information&nbsp;associated&nbsp;with&nbsp;an&nbsp;arbitrary&nbsp;inference<BR>
 %----rule.&nbsp;The&nbsp;&lt;inference_rule&gt;&nbsp;is&nbsp;the&nbsp;same&nbsp;as&nbsp;the&nbsp;&lt;inference_rule&gt;&nbsp;of&nbsp;the&nbsp;&lt;inference_record&gt;.&nbsp;The<BR>
