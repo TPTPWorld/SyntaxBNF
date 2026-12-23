@@ -1,6 +1,6 @@
 grammar TPTP;
 
-// Generated from SyntaxBNF-v10.0.1.2 using BNFMetaParser.g4.
+// Generated from SyntaxBNF-v10.0.1.3 using BNFMetaParser.g4.
 // ::= rules become parser rules; :== restrictions become comments;
 // ::- rules become tokens; ::: rules become lexer fragments unless
 // referenced directly by a parser rule.
